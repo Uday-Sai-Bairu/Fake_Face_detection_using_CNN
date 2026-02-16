@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 30px;
+            background: linear-gradient(to right, #283e51, #485563);
+            color: #fff;
+        }
+        .result-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .image-card {
+            border: 1px solid #ccc;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            background-color: white;
+            color: black;
+        }
+        .image-card img {
+            width: 300px;
+            height: auto;
+            border-radius: 5px;
+        }
+        .label {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .download-btn, .back-btn {
+            margin-top: 30px;
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .download-btn:hover, .back-btn:hover {
+            background-color: #2980b9;
+
+        
+        
+        }
+
+        .confidence, .explanation {
+  margin-top: 15px;
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 20px auto;
+  background-color: #ecf0f1;
+  padding: 15px;
+  border-radius: 10px;
+  color: #2c3e50;
+}
+.explanation {
+  max-width: 600px;
+  margin: 20px auto;
+  background-color: #ecf0f1;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+    </style>
+</head>
+<body>
+    <h1>Prediction Result</h1>
+    <div class="confidence">
+        <strong>Confidence Score:</strong> {{ score }}%
+      </div>
+      
+      <div class="explanation">
+        <strong>Why?</strong> {{ reason }}
+      </div>
+      
+    <h2>{{ prediction }}</h2>
+
+    <div class="result-container">
+        <div class="image-card">
+          <img src="{{ original_path }}" alt="Original Image">
+          <div class="label">Original Image</div>
+        </div>
+        <div class="image-card">
+          <img src="{{ heatmap_path }}" alt="Grad-CAM Heatmap">
+          <div class="label">Model’s Attention (Grad-CAM)</div>
+        </div>
+      </div>
+      
+
+    <a class="download-btn" href="{{ download_link }}" download>Download Heatmap</a>
+    <a class="back-btn" href="{{ url_for('prediction') }}">Try Another Image</a>
+</body>
+</html>

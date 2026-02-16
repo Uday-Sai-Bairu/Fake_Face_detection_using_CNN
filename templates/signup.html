@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0A174E;
+            --secondary: #00F5FF;
+            --accent: #FF3A3A;
+            --dark: #1D267D;
+            --light: #F5F5F5;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .signup-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            transition: all 0.3s;
+        }
+
+        .signup-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .signup-header {
+            color: var(--secondary);
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--secondary);
+        }
+
+        .form-control {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 50px;
+            padding: 12px 20px;
+        }
+
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: var(--secondary);
+            color: white;
+            box-shadow: 0 0 0 0.2rem rgba(0, 245, 255, 0.25);
+        }
+
+        .form-label {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .btn-signup {
+            background: var(--secondary);
+            color: var(--primary);
+            border: none;
+            border-radius: 50px;
+            padding: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn-signup:hover {
+            background: transparent;
+            color: var(--secondary);
+            border: 1px solid var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .login-link {
+            color: var(--secondary);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .login-link:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .message {
+            color: var(--accent);
+            text-align: center;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="signup-card">
+                    <h4 class="signup-header">
+                        <i class="fas fa-user-plus mr-2"></i>CREATE YOUR ACCOUNT
+                    </h4>
+                    
+                    <form action="/signup" method="post">
+                        <div class="mb-4">
+                            <label for="username" class="form-label">Username</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text bg-transparent border-right-0">
+                                        <i class="fas fa-user text-secondary"></i>
+                                    </span>
+                                </div>
+                                <input type="text" class="form-control border-left-0" id="username" name="username" placeholder="Choose a username" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="email" class="form-label">Email Address</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text bg-transparent border-right-0">
+                                        <i class="fas fa-envelope text-secondary"></i>
+                                    </span>
+                                </div>
+                                <input type="email" class="form-control border-left-0" id="email" name="email" placeholder="Enter your email" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="password" class="form-label">Password</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text bg-transparent border-right-0">
+                                        <i class="fas fa-lock text-secondary"></i>
+                                    </span>
+                                </div>
+                                <input type="password" class="form-control border-left-0" id="password" name="password" placeholder="Create a password" required>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-signup mb-3">
+                            SIGN UP <i class="fas fa-user-plus ml-2"></i>
+                        </button>
+                        
+                        <div class="text-center mt-3">
+                            Already have an account? <a href="/login" class="login-link">Login Here</a>
+                        </div>
+                        
+                        {% if a %}
+                        <div class="message mt-3">
+                            {{ a }}
+                        </div>
+                        {% endif %}
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+</body>
+
+</html>

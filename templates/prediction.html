@@ -1,0 +1,304 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container prediction-container">
+    <div class="prediction-card">
+        <h2 class="section-title" style="color: var(--secondary);">Upload Image For Detection</h2>
+        
+        <div class="upload-form">
+            <form id="upload-file" method="post" enctype="multipart/form-data">
+                <div class="custom-upload">
+                    <label for="imageUpload" class="upload-label">
+                        <i class="fas fa-cloud-upload-alt"></i> Choose Image
+                        <p class="small-text">  </p>
+                    </label>
+                    <input type="file" name="file" id="imageUpload" accept=".png, .jpg, .jpeg" required>
+                </div>
+            </form>
+
+            <div class="image-section" style="display:none;">
+                <div class="img-preview">
+                    <img id="imagePreview" src="" alt="Preview" style="max-width: 100%; max-height: 300px; display: none;">
+                </div>
+                <div class="predict-btn-container">
+                    <button type="button" class="btn-predict" id="btn-predict">
+                        <i class="fas fa-search"></i> Analyze Image
+                    </button>
+                </div>
+            </div>
+
+            <div class="loader-container" style="display:none;">
+                <div class="gear-loader"> </div>
+    
+                <p class="loading-text">Analyzing for deepfake signs...</p>
+            </div>
+            
+            <div id="result-container" style="display:none;">
+                <h3 class="result-title">Detection Result</h3>
+                <div class="result-content">
+                    <div class="result-image-container">
+                        <img id="result-image" src="" alt="Result" style="max-width: 100%; max-height: 200px;">
+                    </div>
+                    <div class="result-box">
+                        <span id="result-text"></span>
+                        <i id="result-icon" class="fas"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .prediction-container {
+        padding: 50px 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 80vh;
+    }
+
+    .prediction-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        padding: 30px;
+        width: 100%;
+        max-width: 600px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .custom-upload {
+        text-align: center;
+        margin: 20px 0;
+    }
+
+    .upload-label {
+        display: inline-block;
+        padding: 15px 30px;
+        background: var(--secondary);
+        color: var(--primary);
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-weight: 600;
+    }
+
+    .upload-label:hover {
+        background: transparent;
+        color: var(--secondary);
+        border: 2px solid var(--secondary);
+        transform: translateY(-3px);
+    }
+
+    .upload-label i {
+        margin-right: 10px;
+    }
+
+    .small-text {
+        font-size: 0.8rem;
+        margin-top: 5px;
+        color: var(--light);
+    }
+
+    #imageUpload {
+        display: none;
+    }
+
+    .img-preview {
+        margin: 20px auto;
+        max-width: 300px;
+        height: 300px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: 2px dashed var(--secondary);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    #imagePreview {
+        max-height: 100%;
+        max-width: 100%;
+        object-fit: contain;
+    }
+
+    .btn-predict {
+        background: var(--secondary);
+        color: var(--primary);
+        border: none;
+        padding: 12px 30px;
+        border-radius: 50px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-top: 20px;
+    }
+
+    .btn-predict:hover {
+        background: transparent;
+        color: var(--secondary);
+        border: 2px solid var(--secondary);
+        transform: translateY(-3px);
+    }
+
+    .loader-container {
+        text-align: center;
+        margin: 30px 0;
+    }
+
+    .loader {
+        display: inline-block;
+         text-align: center;
+       
+    }
+    
+
+    .spinner {
+        border: 5px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top: 5px solid var(--secondary);
+        width: 50px;
+        height: 50px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto;
+        
+    }
+
+    .loading-text {
+        color: var(--light);
+        margin-top: 10px;
+        animation: none !important;
+        transform: none !important;
+         
+    }
+    .gear-loader {
+    width: 40px;
+    height: 40px;
+    border: 4px dashed var(--secondary);
+    border-radius: 50%;
+    animation: rotate-gear 0.8s linear infinite;
+    margin: 0 auto;
+}
+@keyframes rotate-gear {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+     
+    #result-container {
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    .result-title {
+        color: var(--secondary);
+        margin-bottom: 15px;
+    }
+
+    .result-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .result-image-container {
+        width: 100%;
+        max-width: 300px;
+        height: 200px;
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 10px;
+        overflow: hidden;
+        background: rgba(0, 0, 0, 0.1);
+    }
+
+    #result-image {
+        max-height: 100%;
+        max-width: 100%;
+        object-fit: contain;
+    }
+
+    .result-box {
+        font-size: 1.2rem;
+        font-weight: bold;
+        padding: 15px;
+        border-radius: 8px;
+        width: 100%;
+    }
+
+    /* Different result states */
+    .real {
+        color: #2ecc71;
+        background: rgba(46, 204, 113, 0.1);
+    }
+
+    .fake {
+        color: #e74c3c;
+        background: rgba(231, 76, 60, 0.1);
+    }
+
+    .error {
+        color: #f39c12;
+        background: rgba(243, 156, 18, 0.1);
+    }
+</style>
+
+<script>
+    let currentImageUrl = null;
+
+    document.getElementById('imageUpload').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const validTypes = ['image/jpeg', 'image/png', 'image/jpg'];
+            if (!validTypes.includes(file.type)) {
+                alert('Please upload a valid image file ');
+                return;
+            }
+            if (file.size > 5 * 1024 * 1024) {
+                alert('File size should be less than 5MB');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                currentImageUrl = event.target.result;
+                document.getElementById('imagePreview').src = currentImageUrl;
+                document.getElementById('imagePreview').style.display = 'block';
+                document.querySelector('.image-section').style.display = 'block';
+            }
+            reader.readAsDataURL(file);
+        }
+    });
+
+    document.getElementById('btn-predict').addEventListener('click', function() {
+        const fileInput = document.getElementById('imageUpload');
+        if (fileInput.files.length === 0) {
+            alert('Please select an image first!');
+            return;
+        }
+
+        const form = document.getElementById('upload-file');
+        const formData = new FormData(form);
+
+        document.querySelector('.image-section').style.display = 'none';
+        document.querySelector('.loader-container').style.display = 'block';
+
+        fetch('/predict', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => {
+            if (!response.ok) throw new Error('Upload failed');
+            window.location.href = '/result';  // ✅ Redirect to result page
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Something went wrong. Please try again.');
+            document.querySelector('.loader-container').style.display = 'none';
+        });
+    });
+</script>
+{% endblock %}
